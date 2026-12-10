@@ -1,0 +1,6 @@
+{
+  "name": "Website Folder Viewer",
+  "description": "Upload a website ZIP file or folder to open and preview it directly without altering its layout or design.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
