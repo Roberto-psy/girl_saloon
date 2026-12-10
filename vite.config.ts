@@ -15,7 +15,7 @@ export default defineConfig(() => {
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
-        closeBundle(error?: Error): void {
+        async closeBundle(error?: Error): Promise<void> {
           if (error) {
             return;
           }
@@ -24,6 +24,12 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+          // Also stage G.R.L Saloon static assets for Cloudflare Workers Builds
+          const cfAssetsScript = path.resolve(__dirname, 'scripts/prepare-cf-assets.mjs');
+          if (fs.existsSync(cfAssetsScript)) {
+            const mod = await import(cfAssetsScript);
+            mod.prepareCloudflareAssets?.();
           }
         },
       },

@@ -1,0 +1,16 @@
+{
+  "name": "grl-saloon",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist-cf",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "grl-saloon-db",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+    }
+  ]
+}
