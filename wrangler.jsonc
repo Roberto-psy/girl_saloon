@@ -10,7 +10,7 @@
     {
       "binding": "DB",
       "database_name": "grl-saloon-db",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+      "database_id": "f9570fe6-496d-4a40-8e33-201dca03cab0"
     }
   ]
 }
